@@ -66,6 +66,10 @@ export const createCheckoutSession = async (req, res) => {
     });
   } catch (error) {
     console.log(error);
+    return res.status(500).json({
+      success: false,
+      message: error?.message || "Failed to create checkout session"
+    });
   }
 };
 

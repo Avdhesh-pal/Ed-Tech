@@ -236,11 +236,23 @@ export const editLecture = async (req,res) => {
 
         // update lecture
         if(lectureTitle) lecture.lectureTitle = lectureTitle;
-        if(videoInfo?.videoUrl) lecture.videoUrl = videoInfo.videoUrl;
-        if(videoInfo?.publicId) lecture.publicId = videoInfo.publicId;
-        lecture.isPreviewFree = isPreviewFree;
+        
+        // Update video info if provided
+        if(videoInfo) {
+            if(videoInfo.videoUrl) {
+                lecture.videoUrl = videoInfo.videoUrl;
+                console.log("Saving videoUrl:", videoInfo.videoUrl);
+            }
+            if(videoInfo.publicId) {
+                lecture.publicId = videoInfo.publicId;
+                console.log("Saving publicId:", videoInfo.publicId);
+            }
+        }
+        
+        if(isPreviewFree !== undefined) lecture.isPreviewFree = isPreviewFree;
 
         await lecture.save();
+        console.log("Lecture saved:", lecture);
 
         // Ensure the course still has the lecture id if it was not aleardy added;
         const course = await Course.findById(courseId);
